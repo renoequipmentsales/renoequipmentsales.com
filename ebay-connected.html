@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>eBay connection | Reno Equipment Sales</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  #code { font-family: monospace; word-break: break-all; background: #f4f4f4; padding: 12px; border-radius: 6px; }
+  button { font-size: 1rem; padding: 8px 16px; margin-top: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Reno Equipment Sales</a>
+  <p>Used business equipment &middot; Sparks, Nevada</p>
+</header>
+<main>
+  <h1>eBay connection</h1>
+  <div id="ok" hidden>
+    <p>eBay approved the connection. Copy this one-time code and paste it into the window on the laptop within 5 minutes.</p>
+    <p id="code"></p>
+    <button id="copy" type="button">Copy code</button>
+    <p id="copied" hidden>Copied. You can close this page after pasting.</p>
+  </div>
+  <p id="none" hidden>No code was received. If you were connecting the eBay seller account, start again from the laptop.</p>
+  <p><small>This page only displays the code in your browser. Nothing is stored or sent anywhere.</small></p>
+</main>
+<footer>&copy; 2026 Reno Equipment Sales &middot; <a href="privacy.html">Privacy Policy</a></footer>
+<script>
+  (function () {
+    var p = new URLSearchParams(window.location.search);
+    var code = p.get("code");
+    if (window.history && history.replaceState) { history.replaceState(null, "", window.location.pathname); }
+    if (code) {
+      document.getElementById("code").textContent = code;
+      document.getElementById("ok").hidden = false;
+      document.getElementById("copy").addEventListener("click", function () {
+        navigator.clipboard.writeText(code).then(function () { document.getElementById("copied").hidden = false; });
+      });
+    } else {
+      document.getElementById("none").hidden = false;
+    }
+  })();
+</script>
+</body>
+</html>
